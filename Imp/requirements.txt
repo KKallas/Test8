@@ -1,0 +1,8 @@
+claude-agent-sdk
+plotly>=5
+pandas>=2
+html2image>=2.0
+uvicorn
+websockets
+fastapi
+jinja2

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imp</title>
+<link rel="stylesheet" href="/static/imp.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@14/marked.min.js"></script>
+</head>
+<body>
+
+<div id="tab-bar">
+  <button class="tab active" onclick="switchTab('queue')">Queue</button>
+  <button class="tab" onclick="switchTab('chat')">Chat</button>
+  <button class="tab" onclick="switchTab('workflows')">Workflows</button>
+  <button class="tab" onclick="switchTab('tools')">Tools</button>
+  <div id="version" style="margin-left:auto;"></div>
+  <script>
+    fetch(location.origin + '/api/version').then(r => r.json()).then(d => {
+      document.getElementById('version').textContent = d.version ? 'Imp · ' + d.version : 'Imp';
+    }).catch(() => {
+      document.getElementById('version').textContent = 'Imp';
+    });
+  </script>
+</div>
+
+<div id="app-body">
+
+<div id="sidebar" style="display:none">
+  <div id="sidebar-header">
+    <button onclick="newChat()">+ New</button>
+    <button class="del" onclick="deleteChat()">Del</button>
+  </div>
+  <div id="chat-list"></div>
+</div>
+
+<div id="main">
+  <!-- Queue tab (default) -->
+  <div id="queue-tab" class="tab-content">
+    <div id="queue-list"></div>
+  </div>
+
+  <!-- Workflows tab -->
+  <div id="workflows-tab" class="tab-content" style="display:none;">
+    <div id="wf-split">
+      <div id="wf-editor"><div id="workflows-list"></div></div>
+      <div id="wf-tools" style="display:none;"><div id="tools-list"></div></div>
+    </div>
+  </div>
+
+  <!-- Tools tab -->
+  <div id="tools-tab" class="tab-content" style="display:none;">
+    <div id="tools-editor"><div id="tools-list-panel"></div></div>
+  </div>
+
+  <!-- Chat tab -->
+  <div id="chat-tab" class="tab-content" style="display:none;">
+  <div id="messages"></div>
+  <div id="input-area">
+    <div id="input-row">
+      <textarea id="input" rows="1" placeholder="Ask Foreman..." onkeydown="onKey(event)"></textarea>
+      <button id="send-btn" onclick="send()">Send</button>
+      <button id="stop-btn" onclick="stop()">Stop</button>
+    </div>
+  </div>
+  <div id="status"></div>
+  </div><!-- /chat-tab -->
+
+  <!-- Queue item popup -->
+  <div id="queue-popup" style="display:none;">
+    <div id="queue-popup-backdrop" onclick="closePopup()"></div>
+    <div id="queue-popup-content">
+      <div id="queue-popup-title"></div>
+      <div id="queue-popup-body"></div>
+      <div id="queue-popup-actions"></div>
+    </div>
+  </div>
+</div><!-- /main -->
+</div><!-- /app-body -->
+
+<!-- JS: load order matters — ui first (no deps), then features, then app (init) -->
+<script src="/static/imp-ui.js"></script>
+<script src="/static/imp-chat.js"></script>
+<script src="/static/imp-queue.js"></script>
+<script src="/static/imp-workflows.js"></script>
+<script src="/static/imp-tools.js"></script>
+<script src="/static/imp-app.js"></script>
+</body>
+</html>
